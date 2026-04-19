@@ -84,10 +84,11 @@ A small automated sidebar regression suite is included:
 ```
 
 It validates:
-- one sidebar per window
-- sidebar width and map-file generation
-- active tab updates when switching windows
+- Arc-style sidebar sections render correctly
+- map-file generation for clickable sidebar rows
+- active tab markers update when switching windows
 - clicking sidebar rows switches windows correctly
+- clicking the sidebar new-tab action creates a new window
 
 ## Notes
 

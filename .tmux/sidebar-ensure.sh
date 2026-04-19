@@ -3,6 +3,12 @@
 set -eu
 
 width="${1:-28}"
+if [ "$(tmux show-option -gvq @sidebar_ensuring 2>/dev/null || echo 0)" = "1" ]; then
+  exit 0
+fi
+tmux set-option -gq @sidebar_ensuring 1
+trap 'tmux set-option -guq @sidebar_ensuring 2>/dev/null || true' EXIT
+
 session="$(tmux display-message -p '#S' 2>/dev/null || true)"
 current_pane="$(tmux display-message -p '#{pane_id}' 2>/dev/null || true)"
 
@@ -32,13 +38,17 @@ EOF_KILL
   fi
 
   if [ -z "$keep_sidebar" ] && [ "${window_width:-0}" -ge $((width + 40)) ]; then
-    keep_sidebar="$(tmux split-window -h -b -l "$width" -t "$window_id" -P -F '#{pane_id}' 'bash ~/.tmux/sidebar-render.sh' 2>/dev/null || true)"
+    tmux split-window -d -h -b -l "$width" -t "$window_id" 'bash ~/.tmux/sidebar-render.sh' 2>/dev/null || true
   fi
 
+  keep_sidebar="$(tmux list-panes -t "$window_id" -F '#{pane_id}|#{pane_left}|#{pane_start_command}' \
+    | awk -F'|' '$3 ~ /sidebar-render\.sh/ { print }' \
+    | sort -t'|' -k2,2n \
+    | head -n 1 \
+    | cut -d'|' -f1 || true)"
+
   [ -n "$keep_sidebar" ] || continue
-  tmux set-option -pt "$keep_sidebar" @is_sidebar 1
-  tmux select-pane -t "$keep_sidebar" -T 'sidebar' 2>/dev/null || true
-  tmux select-pane -t "$keep_sidebar" -P 'bg=#1e1e2e,fg=#cdd6f4' 2>/dev/null || true
+  tmux set-option -pt "$keep_sidebar" @is_sidebar 1 2>/dev/null || true
   tmux resize-pane -t "$keep_sidebar" -x "$width" 2>/dev/null || true
 done <<EOF
 $(tmux list-windows -t "$session" -F '#{window_id}|#{window_width}' 2>/dev/null || true)
