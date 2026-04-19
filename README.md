@@ -55,12 +55,39 @@ That tells TPM to download the plugins listed in `.tmux.conf`.
 
 ## Useful keys in this config
 
+This config is intentionally more visual than shortcut-heavy:
+- use the left sidebar to click sessions and tabs
+- press `Ctrl-s` then `?` for the built-in help popup
+- press `Ctrl-s` then `Space` for the common actions menu
+
+Core keys:
 - prefix: `Ctrl-s`
 - reload config: `Ctrl-s` then `r`
+- actions menu: `Ctrl-s` then `Space`
+- full help: `Ctrl-s` then `?`
 - new tab/window: `Ctrl-s` then `c`
 - split right: `Ctrl-s` then `|`
 - split down: `Ctrl-s` then `-`
+- move between panes: `Ctrl-s` then arrow keys
 - sessions popup: `Ctrl-s` then `S`
+- rename current tab: `Ctrl-s` then `,`
+- rename current session: `Ctrl-s` then `R`
+- close current pane: `Ctrl-s` then `x`
+- close current tab: `Ctrl-s` then `&`
+
+## Tests
+
+A small automated sidebar regression suite is included:
+
+```bash
+./tests/sidebar-tests.sh
+```
+
+It validates:
+- one sidebar per window
+- sidebar width and map-file generation
+- active tab updates when switching windows
+- clicking sidebar rows switches windows correctly
 
 ## Notes
 

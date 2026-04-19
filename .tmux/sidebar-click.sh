@@ -41,7 +41,7 @@ if [ -f "$map_file" ]; then
   entry="$(awk -F'|' -v row="$row" '$1 == row { print $0; exit }' "$map_file")"
 fi
 
-kind="$(printf '%s' "$entry" | cut -d'|' -f2- 2>/dev/null || true)"
+kind="$(printf '%s' "$entry" | cut -d'|' -f2 2>/dev/null || true)"
 target="$(printf '%s' "$entry" | cut -d'|' -f3- 2>/dev/null || true)"
 
 case "$kind" in
